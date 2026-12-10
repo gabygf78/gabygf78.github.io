@@ -51,13 +51,9 @@ header.bar{display:flex;align-items:center;justify-content:space-between;gap:10p
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;min-width:38px;padding:0 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:700}
 .secnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 18px;border-bottom:1px solid var(--line);position:sticky;top:63px;background:#fff;z-index:29}
 .secnav::-webkit-scrollbar{display:none}
-.secnav a{flex:none;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid var(--line);white-space:nowrap}
+.secnav a{flex:none;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;box-shadow:inset 4px 0 0 var(--pink)}
 .secnav a.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:inset 4px 0 0 var(--pink)}
-.secnav a:nth-child(2).on{box-shadow:inset 4px 0 0 var(--teal)}
-.secnav a:nth-child(3).on{box-shadow:inset 4px 0 0 var(--purple)}
-.secnav a:nth-child(4).on{box-shadow:inset 4px 0 0 var(--lime)}
-.secnav a:nth-child(5).on{box-shadow:inset 4px 0 0 #158C67}
-.secnav a:nth-child(6).on{box-shadow:inset 4px 0 0 var(--teal)}
+.secnav a:nth-child(5){box-shadow:inset 4px 0 0 #158C67}
 
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 section{padding:46px 0;border-bottom:1px solid var(--line)}
