@@ -266,6 +266,17 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
 .two-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
 .toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.field select,.field textarea{width:100%;font:inherit;font-size:16px;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;color:var(--ink)}
+.field textarea{min-height:76px;resize:vertical}
+.field select:focus,.field textarea:focus{outline:none;border-color:var(--purple);box-shadow:0 0 0 4px rgba(28,43,58,.12)}
+.pre-row{display:grid;grid-template-columns:1fr;gap:0 12px}
+@media(min-width:560px){.pre-row{grid-template-columns:1fr 1fr}}
+.pre-q{border-top:1px solid var(--line);margin:8px 0 12px;padding-top:14px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
+.intl{margin-top:22px;border:1px solid var(--line);border-left:5px solid var(--pink);border-radius:22px;background:#fff;padding:20px;display:grid;gap:12px}
+@media(min-width:760px){.intl{grid-template-columns:1fr auto;align-items:center;padding:24px 28px}}
+.intl h3{font-size:22px;line-height:1.15;letter-spacing:-.02em}
+.intl p{color:var(--muted);font-size:15px;margin-top:6px}
+.intl .flags{font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--soft);margin:0 0 4px}
 </style>
 </head>
 <body>
@@ -339,6 +350,14 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
     <h2><span lang="es">Encuentra tu <em>punto de partida.</em></span><span lang="en">Find your <em>starting point.</em></span></h2>
     <p class="lead"><span lang="es">Tres formas de empezar, según lo que tu negocio necesita resolver primero.</span><span lang="en">Three ways to begin, depending on what your business needs to solve first.</span></p>
     <div class="svc" id="svc"></div>
+    <div class="intl">
+      <div>
+        <p class="flags">Venezuela · México · Canadá · España</p>
+        <h3><span lang="es">¿Tu negocio está fuera de EE. UU.?</span><span lang="en">Is your business outside the U.S.?</span></h3>
+        <p><span lang="es">Los servicios y su alcance son los mismos. La inversión se ajusta a tu país: escríbeme y lo conversamos.</span><span lang="en">The services and their scope are the same. The investment adapts to your country: message me and we’ll talk it through.</span></p>
+      </div>
+      <button class="btn btn-dark" type="button" data-open-pre="intl"><span lang="es">Consultar inversión para mi país</span><span lang="en">Ask about pricing for my country</span><svg class="i"><use href="#i-up-right"/></svg></button>
+    </div>
   </section>
 
   <!-- CASES -->
@@ -362,7 +381,35 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
     <div class="method" id="method"></div>
   </section>
 
-  <!-- WATERMELON -->
+  <!-- PRE-CALL FORM -->
+<dialog id="preDlg" aria-labelledby="preTitle">
+  <form class="sheet" id="preForm" novalidate>
+    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="website" id="preWebsite" tabindex="-1" autocomplete="off"></label></div>
+    <div class="sheet-top">
+      <h3 id="preTitle"><span lang="es">Antes de conversar</span><span lang="en">Before we talk</span></h3>
+      <button type="button" class="close" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
+    </div>
+    <p class="sub"><span lang="es">5 preguntas rápidas para que nuestra llamada de 20 minutos sea útil desde el primer minuto.</span><span lang="en">5 quick questions so our 20-minute call is useful from the very first minute.</span></p>
+    <div class="pre-row">
+      <label class="field"><span><span lang="es">Servicio</span><span lang="en">Service</span></span><select id="preSvc"></select></label>
+      <label class="field"><span><span lang="es">País de tu negocio</span><span lang="en">Your business’s country</span></span><select id="preCountry"></select></label>
+      <label class="field"><span><span lang="es">Nombre</span><span lang="en">Name</span> *</span><input id="preName" autocomplete="name"></label>
+      <label class="field"><span><span lang="es">WhatsApp o email</span><span lang="en">WhatsApp or email</span> *</span><input id="preContact" inputmode="email"></label>
+    </div>
+    <label class="field"><span><span lang="es">Empresa o proyecto</span><span lang="en">Company or project</span> <small><span lang="es">(opcional)</span><span lang="en">(optional)</span></small></span><input id="preCo" autocomplete="organization"></label>
+    <p class="pre-q"><span lang="es">Las 5 preguntas</span><span lang="en">The 5 questions</span></p>
+    <label class="field"><span>1. <span lang="es">¿Cuál es tu negocio y a quién le vendes?</span><span lang="en">What is your business and who do you sell to?</span></span><textarea id="preQ1"></textarea></label>
+    <label class="field"><span>2. <span id="preQ2L"></span></span><textarea id="preQ2"></textarea></label>
+    <label class="field"><span>3. <span lang="es">¿Qué resultado te gustaría ver en 3 a 6 meses?</span><span lang="en">What result would you like to see in 3 to 6 months?</span></span><textarea id="preQ3"></textarea></label>
+    <label class="field"><span>4. <span lang="es">¿Cuándo te gustaría empezar?</span><span lang="en">When would you like to start?</span></span><select id="preQ4"></select></label>
+    <label class="field" id="preQ5Wrap"><span>5. <span lang="es">¿Qué inversión has considerado?</span><span lang="en">What investment have you considered?</span></span><select id="preQ5"></select></label>
+    <p class="err" id="preErr" role="alert"></p>
+    <button class="btn btn-save" type="submit"><span lang="es">Enviar y agendar la llamada</span><span lang="en">Send and book the call</span><svg class="i"><use href="#i-up-right"/></svg></button>
+    <p class="fine"><span lang="es">Tus respuestas me llegan directo y se abre WhatsApp para coordinar. Lee la <a href="../privacy/">política de privacidad</a>.</span><span lang="en">Your answers come straight to me and WhatsApp opens to schedule. Read the <a href="../privacy/">privacy policy</a>.</span></p>
+  </form>
+</dialog>
+
+<!-- WATERMELON -->
   <section id="watermelon">
     <p class="kicker"><span lang="es">De la estrategia a la ejecución</span><span lang="en">From strategy to execution</span></p>
     <div class="rule"></div>
@@ -578,7 +625,7 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
       <div><p class="label">${bi("PARA QUIÉN","WHO IT’S FOR")}</p><p>${bi(s.forwho[0],s.forwho[1])}</p></div>
       <div><p class="label">${bi("QUÉ INCLUYE","WHAT’S INCLUDED")}</p><ul>${s.incl.map(x=>`<li>${bi(x[0],x[1])}</li>`).join("")}</ul></div>
       <div><p class="label">${bi("INVERSIÓN","INVESTMENT")}</p><p>${bi("Se define una vez que conozco tu situación y el alcance del proyecto.","Defined once I understand your situation and the scope of the project.")}</p></div>
-      <a class="btn btn-dark" data-svc="${s.id}" target="_blank" rel="noopener">${bi("Conversemos sobre esto","Let’s talk about this")}<svg class="i"><use href="#i-up-right"/></svg></a>
+      <button class="btn btn-dark" type="button" data-open-pre="${s.id}">${bi("Conversemos sobre esto","Let’s talk about this")}<svg class="i"><use href="#i-up-right"/></svg></button>
     </article>`).join("");
   const step=(lbl,txt,out)=>`<div class="step${out?" out":""}"><b>${lbl}</b><span>${txt}</span></div>`;
   const caseHTML=c=>`
@@ -631,13 +678,13 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
         <ul>${s.incl.map(x=>`<li>${bi(x[0],x[1])}</li>`).join("")}</ul>
         ${note?`<p class="note">${note}</p>`:""}
         <div class="result-btns">
-          <a class="btn btn-wa" id="dWa" target="_blank" rel="noopener">${urgent?bi("Hablemos esta semana","Let’s talk this week"):bi("Envíame tu resultado","Send me your result")}<svg class="i"><use href="#i-up-right"/></svg></a>
+          <button class="btn btn-save" type="button" id="dWa" data-open-pre="${s.id}">${urgent?bi("Hablemos esta semana","Let’s talk this week"):bi("Envíame tu resultado","Send me your result")}<svg class="i"><use href="#i-up-right"/></svg></button>
           <button class="btn btn-ghost" id="dRedo" style="justify-content:center;gap:8px"><svg class="i"><use href="#i-redo"/></svg>${bi("Repetir","Start over")}</button>
         </div></div>`;
       const msg={
         es:`Hola Gaby, hice tu diagnóstico.\n• Mi situación: "${ans[0].t[0]}"\n• Equipo: ${ans[1].t[0]}\n• Urgencia: ${ans[2].t[0]}\n• Punto de partida: ${s.name[0]}\n¿Conversamos?`,
         en:`Hi Gaby, I took your diagnostic.\n• My situation: "${ans[0].t[1]}"\n• Team: ${ans[1].t[1]}\n• Urgency: ${ans[2].t[1]}\n• Starting point: ${s.name[1]}\nCan we talk?`};
-      const set=()=>{document.getElementById("dWa").href=wa(T(msg))}; set(); onLang.push(set);
+      document.getElementById("dWa").addEventListener("click",()=>openPre(s.id));
       lastDiag=`Diagnóstico de 60 segundos · punto de partida: ${s.name[0]} · situación: "${ans[0].t[0]}" · equipo: ${ans[1].t[0]} · urgencia: ${ans[2].t[0]}`;
       document.getElementById("dRedo").addEventListener("click",()=>{step_i=0;ans=[];renderDiag()});
     }
@@ -652,7 +699,6 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
     lang=l==="en"?"en":"es"; root.dataset.lang=lang; root.lang=lang;
     document.querySelectorAll("[data-set-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.setLang===lang));
     document.querySelectorAll("[data-wa]").forEach(a=>a.href=wa(WA_MSG[lang]));
-    document.querySelectorAll("[data-svc]").forEach(a=>{const s=SERVICES.find(x=>x.id===a.dataset.svc);a.href=wa(T(svcMsg(s)))});
     document.querySelectorAll("[data-ph-es]").forEach(el=>el.placeholder=el.getAttribute("data-ph-"+lang));
     onLang.forEach(f=>f());
     store("gg-lang",lang);
@@ -718,6 +764,76 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
   document.getElementById("shareBtn").addEventListener("click",()=>{
     const data={title:"Gaby Gonzalez",text:lang==="es"?"Descubre en 60 segundos qué necesita tu marca.":"Find out in 60 seconds what your brand needs.",url:SITE};
     if(navigator.share)navigator.share(data).catch(()=>{}); else document.getElementById("copyBtn").click();
+  });
+
+  /* ---------- Pre-call form (5 preguntas) → GabyOS + WhatsApp ---------- */
+  const PRE_Q2={
+    diag:["¿Dónde sientes que tus clientes no viven lo que prometes?","Where do you feel customers don’t experience what you promise?"],
+    clar:["¿Qué cambió en tu negocio que tu mensaje u oferta ya no reflejan?","What changed in your business that your message or offer no longer reflects?"],
+    int:["¿En qué momentos tu equipo no representa la marca como esperas?","When does your team not represent the brand the way you expect?"],
+    none:["¿Qué está pasando hoy que te hace buscar ayuda?","What’s happening today that makes you look for help?"]};
+  const NOT_SURE=["Aún no estoy segura/o","I’m not sure yet"];
+  const COUNTRIES=[["US","Estados Unidos","United States"],["VE","Venezuela","Venezuela"],["MX","México","Mexico"],["CA","Canadá","Canada"],["ES","España","Spain"],["OT","Otro país","Other country"]];
+  const WHEN=[["Estoy explorando","I’m exploring"],["Este trimestre","This quarter"],["Lo antes posible","As soon as possible"]];
+  const BUDGET=[["Hasta $1,000","Up to $1,000"],["Entre $1,000 y $3,000","$1,000 to $3,000"],["Más de $3,000","More than $3,000"],["Prefiero conversarlo","I’d rather discuss it"]];
+  const preDlg=document.getElementById("preDlg"), preSvc=document.getElementById("preSvc"), preCountry=document.getElementById("preCountry");
+  const opt=(v,t)=>`<option value="${v}">${esc(t)}</option>`;
+  function fillPre(){
+    const keepS=preSvc.value, keepC=preCountry.value, keep4=document.getElementById("preQ4").value, keep5=document.getElementById("preQ5").value;
+    const k=lang==="es"?0:1;
+    preSvc.innerHTML=SERVICES.map(x=>opt(x.id,x.name[k])).join("")+opt("none",NOT_SURE[k]);
+    preCountry.innerHTML=COUNTRIES.map(c=>opt(c[0],c[k+1])).join("");
+    document.getElementById("preQ4").innerHTML=WHEN.map((w,i)=>opt(i,w[k])).join("");
+    document.getElementById("preQ5").innerHTML=BUDGET.map((b,i)=>opt(i,b[k])).join("");
+    if(keepS)preSvc.value=keepS; if(keepC)preCountry.value=keepC;
+    if(keep4)document.getElementById("preQ4").value=keep4; if(keep5)document.getElementById("preQ5").value=keep5;
+    syncPre();
+  }
+  function syncPre(){
+    const q=PRE_Q2[preSvc.value]||PRE_Q2.none;
+    document.getElementById("preQ2L").textContent=q[lang==="es"?0:1];
+    document.getElementById("preQ5Wrap").hidden=preCountry.value!=="US";
+  }
+  preSvc.addEventListener("change",syncPre); preCountry.addEventListener("change",syncPre);
+  fillPre(); onLang.push(fillPre);
+  function openPre(id){
+    fillPre();
+    if(id==="intl"){preSvc.value="none"; if(preCountry.value==="US")preCountry.value="VE"}
+    else {preSvc.value=SERVICES.some(x=>x.id===id)?id:"none"; preCountry.value="US"}
+    syncPre(); document.getElementById("preErr").textContent="";
+    openDlg(preDlg); preDlg.scrollTop=0;
+  }
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-open-pre]"); if(b&&b.id!=="dWa")openPre(b.dataset.openPre)});
+  document.getElementById("preForm").addEventListener("submit",e=>{
+    e.preventDefault();
+    const v=id=>document.getElementById(id).value.trim(), err=document.getElementById("preErr");
+    const name=v("preName"), ct=v("preContact");
+    if(!name||ct.length<3){err.textContent=lang==="es"?"Escribe tu nombre y un WhatsApp o email.":"Please add your name and a WhatsApp or email.";return}
+    err.textContent="";
+    const sv=SERVICES.find(x=>x.id===preSvc.value), svcEs=sv?sv.name[0]:NOT_SURE[0], svcEn=sv?sv.name[1]:NOT_SURE[1];
+    const c=COUNTRIES.find(x=>x[0]===preCountry.value)||COUNTRIES[0];
+    const us=c[0]==="US";
+    const q2=(PRE_Q2[preSvc.value]||PRE_Q2.none);
+    const when=WHEN[+v("preQ4")]||WHEN[0], bud=us?(BUDGET[+v("preQ5")]||BUDGET[3]):["A conversar según su país","To discuss for their country"];
+    const A=[v("preQ1"),v("preQ2"),v("preQ3")];
+    const note=[
+      "Formulario previo (5 preguntas)",
+      "Servicio: "+svcEs,
+      "País: "+c[1],
+      "1. Negocio y a quién le vende: "+(A[0]||"—"),
+      "2. "+q2[0]+" "+(A[1]||"—"),
+      "3. Resultado en 3–6 meses: "+(A[2]||"—"),
+      "4. Cuándo empezar: "+when[0],
+      "5. Inversión considerada: "+bud[0],
+      lastDiag
+    ].filter(Boolean).join(" · ");
+    sendToGabyOS({name:name,company:v("preCo"),contact:ct,interest:svcEs,country:c[1],note:note,page:"servicios-formulario",lang:lang,website:v("preWebsite")});
+    const msg=lang==="es"
+      ?`Hola Gaby, soy ${name}${v("preCo")?" de "+v("preCo"):""} (${c[1]}).\n• Servicio: ${svcEs}\n• Mi negocio: ${A[0]||"—"}\n• ${q2[0]} ${A[1]||"—"}\n• Resultado en 3–6 meses: ${A[2]||"—"}\n• Cuándo empezar: ${when[0]}\n• Inversión: ${bud[0]}\nMi contacto: ${ct}. ¿Agendamos la llamada de 20 minutos?`
+      :`Hi Gaby, I’m ${name}${v("preCo")?" from "+v("preCo"):""} (${c[2]}).\n• Service: ${svcEn}\n• My business: ${A[0]||"—"}\n• ${q2[1]} ${A[1]||"—"}\n• Result in 3–6 months: ${A[2]||"—"}\n• When to start: ${when[1]}\n• Investment: ${bud[1]}\nMy contact: ${ct}. Shall we book the 20-minute call?`;
+    window.open(wa(msg),"_blank");
+    closeDlg(preDlg); e.target.reset(); fillPre();
+    toast(lang==="es"?"¡Gracias! Te escribo pronto.":"Thank you! I’ll be in touch soon.");
   });
   document.getElementById("exForm").addEventListener("submit",e=>{
     e.preventDefault();
