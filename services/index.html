@@ -49,11 +49,13 @@ header.bar{display:flex;align-items:center;justify-content:space-between;gap:10p
 .lang button{font-size:13px;font-weight:700;padding:6px 10px;border-radius:9px}
 .lang button[aria-pressed="true"]{background:var(--purple);color:#fff}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;min-width:38px;padding:0 12px;border:1px solid var(--line);border-radius:12px;font-size:13px;font-weight:700}
-.secnav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:10px 18px;border-bottom:1px solid var(--line);position:sticky;top:63px;background:#fff;z-index:29}
+.secnav{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:10px 18px;border-bottom:1px solid var(--line);position:sticky;top:63px;background:#fff;z-index:29}
 .secnav::-webkit-scrollbar{display:none}
-.secnav a{flex:none;font-size:13px;font-weight:700;padding:8px 13px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;box-shadow:inset 4px 0 0 var(--pink)}
+.secnav a{flex:none;font-size:13px;font-weight:700;padding:8px 14px 8px 19px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;box-shadow:inset 4px 0 0 var(--pink)}
 .secnav a.on{background:var(--ink);color:#fff;border-color:var(--ink);box-shadow:inset 4px 0 0 var(--pink)}
 .secnav a:nth-child(5){box-shadow:inset 4px 0 0 #158C67}
+@media(min-width:760px){.secnav{gap:12px;padding:12px 24px}.secnav a{font-size:14px;padding:10px 20px 10px 26px}}
+@media(min-width:960px){.secnav{justify-content:center;gap:14px}}
 
 .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
 section{padding:46px 0;border-bottom:1px solid var(--line)}
