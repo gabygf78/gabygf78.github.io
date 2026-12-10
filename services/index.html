@@ -829,7 +829,7 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
       "5. Inversión considerada: "+bud[0],
       lastDiag
     ].filter(Boolean).join(" · ");
-    sendToGabyOS({name:name,company:v("preCo"),contact:ct,interest:svcEs,country:c[1],note:note,page:"servicios-formulario",lang:lang,website:v("preWebsite")});
+    sendToGabyOS({name:name,company:v("preCo"),contact:ct,interest:svcEs,country:c[1],note:note,page:"servicios",lang:lang,website:v("preWebsite")});
     const msg=lang==="es"
       ?`Hola Gaby, soy ${name}${v("preCo")?" de "+v("preCo"):""} (${c[1]}).\n• Servicio: ${svcEs}\n• Mi negocio: ${A[0]||"—"}\n• ${q2[0]} ${A[1]||"—"}\n• Resultado en 3–6 meses: ${A[2]||"—"}\n• Cuándo empezar: ${when[0]}\n• Inversión: ${bud[0]}\nMi contacto: ${ct}. ¿Agendamos la llamada de 20 minutos?`
       :`Hi Gaby, I’m ${name}${v("preCo")?" from "+v("preCo"):""} (${c[2]}).\n• Service: ${svcEn}\n• My business: ${A[0]||"—"}\n• ${q2[1]} ${A[1]||"—"}\n• Result in 3–6 months: ${A[2]||"—"}\n• When to start: ${when[1]}\n• Investment: ${bud[1]}\nMy contact: ${ct}. Shall we book the 20-minute call?`;
