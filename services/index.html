@@ -386,7 +386,7 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
   <!-- PRE-CALL FORM -->
 <dialog id="preDlg" aria-labelledby="preTitle">
   <form class="sheet" id="preForm" novalidate>
-    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="website" id="preWebsite" tabindex="-1" autocomplete="off"></label></div>
+    <div aria-hidden="true" inert style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>No llenar<input type="text" name="hp_extra_field" id="preWebsite" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label></div>
     <div class="sheet-top">
       <h3 id="preTitle"><span lang="es">Antes de conversar</span><span lang="en">Before we talk</span></h3>
       <button type="button" class="close" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
@@ -395,7 +395,7 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
     <div class="pre-row">
       <label class="field"><span><span lang="es">Servicio</span><span lang="en">Service</span></span><select id="preSvc"></select></label>
       <label class="field"><span><span lang="es">País de tu negocio</span><span lang="en">Your business’s country</span></span><select id="preCountry"></select></label>
-      <label class="field"><span><span lang="es">Nombre</span><span lang="en">Name</span> *</span><input id="preName" autocomplete="name"></label>
+      <label class="field"><span><span lang="es">Nombre</span><span lang="en">Name</span> *</span><input id="preName" autocomplete="name" autofocus></label>
       <label class="field"><span><span lang="es">WhatsApp o email</span><span lang="en">WhatsApp or email</span> *</span><input id="preContact" inputmode="email"></label>
     </div>
     <label class="field"><span><span lang="es">Empresa o proyecto</span><span lang="en">Company or project</span> <small><span lang="es">(opcional)</span><span lang="en">(optional)</span></small></span><input id="preCo" autocomplete="organization"></label>
@@ -457,7 +457,7 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
 <!-- EXCHANGE -->
 <dialog id="exchangeDlg" aria-labelledby="exTitle">
   <form class="sheet" id="exForm" novalidate>
-    <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="website" id="exWebsite" tabindex="-1" autocomplete="off"></label></div>
+    <div aria-hidden="true" inert style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>No llenar<input type="text" name="hp_extra_field" id="exWebsite" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label></div>
     <div class="sheet-top">
       <h3 id="exTitle"><span lang="es">Sigamos en contacto.</span><span lang="en">Let’s stay in touch.</span></h3>
       <button type="button" class="close" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
@@ -495,7 +495,7 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
     <div class="cases one" id="wmCases"></div>
     <div class="wm-form" id="wmBox">
       <form id="wmForm" novalidate>
-        <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>Website<input type="text" name="website" id="wmWebsite" tabindex="-1" autocomplete="off"></label></div>
+        <div aria-hidden="true" inert style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden"><label>No llenar<input type="text" name="hp_extra_field" id="wmWebsite" tabindex="-1" autocomplete="off" data-lpignore="true" data-1p-ignore></label></div>
         <h4><span lang="es">Cuéntanos tu proyecto</span><span lang="en">Tell us about your project</span></h4>
         <p class="sub"><span lang="es">Te respondemos en un máximo de 2 días hábiles.</span><span lang="en">We reply within 2 business days.</span></p>
         <label class="field"><span><span lang="es">Nombre</span><span lang="en">Name</span> *</span><input id="wmName" autocomplete="name"></label>
@@ -836,8 +836,6 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
     window.open(wa(msg),"_blank");
     closeDlg(preDlg); e.target.reset(); fillPre();
     toast(lang==="es"?"¡Gracias! Te escribo pronto.":"Thank you! I’ll be in touch soon.");
-    /* Si el CRM no recibe el contacto, se avisa (el WhatsApp ya quedó abierto). */
-    if(sent&&sent.then)sent.then(r=>{ { document.title=document.title.replace(/ \[crm.*\]$/,"")+" [crm "+(r?r.status:"sin conexión")+"]"; } });
   });
   document.getElementById("exForm").addEventListener("submit",e=>{
     e.preventDefault();
