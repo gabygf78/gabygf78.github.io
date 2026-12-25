@@ -114,6 +114,9 @@ h3{font-family:var(--serif);font-weight:400;font-size:24px;line-height:1.15;lett
 .result li::before{content:"";position:absolute;left:4px;top:8px;width:9px;height:9px;border-radius:50%;background:var(--pink)}
 .result .note{background:var(--tint);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--ink)}
 .result-btns{display:grid;gap:8px;margin-top:14px}
+.btn-book{justify-content:center;gap:10px}
+.actions .btn-book{grid-column:1/-1}
+.result-btns .btn-book{grid-column:1/-1}
 @media(min-width:560px){.result-btns{grid-template-columns:1.4fr 1fr}}
 
 /* Services */
@@ -331,6 +334,7 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
         <a class="btn btn-save" href="../gaby-gonzalez.vcf" download="Gaby-Gonzalez.vcf"><span><span lang="es">Guardar</span><span lang="en">Save</span></span><svg class="i"><use href="#i-down"/></svg></a>
         <a class="btn btn-wa" data-wa href="https://wa.me/14706053878" target="_blank" rel="noopener">WhatsApp<svg class="i"><use href="#i-up-right"/></svg></a>
         <a class="btn btn-pur" href="#diagnostico"><span lang="es">Diagnóstico</span><span lang="en">Diagnostic</span><svg class="i"><use href="#i-down"/></svg></a>
+        <a class="btn btn-dark btn-book" href="https://app.soygabygonzalez.com/agenda/gaby?origen=servicios" target="_blank" rel="noopener"><span lang="es">Agenda tu sesión gratis</span><span lang="en">Book a free session</span><svg class="i"><use href="#i-up-right"/></svg></a>
       </div>
     </div>
   </div>
@@ -441,6 +445,7 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
     <h2><span lang="es">Tu marca merece expresar lo que <em>realmente quieres decir.</em></span><span lang="en">Your brand deserves to say <em>what you actually mean.</em></span></h2>
     <p class="lead"><span lang="es">Comencemos con una conversación clara. Sin presión, sin discursos de venta.</span><span lang="en">Let’s begin with a clear conversation. No pressure, no pitch.</span></p>
     <div class="cgrid">
+      <a class="btn btn-dark btn-book" href="https://app.soygabygonzalez.com/agenda/gaby?origen=servicios" target="_blank" rel="noopener" style="grid-column:1/-1"><span lang="es">Agenda tu sesión gratis</span><span lang="en">Book a free session</span><svg class="i"><use href="#i-up-right"/></svg></a>
       <a class="btn btn-wa" data-wa href="https://wa.me/14706053878" target="_blank" rel="noopener">WhatsApp<svg class="i"><use href="#i-up-right"/></svg></a>
       <a class="btn btn-save" href="../gaby-gonzalez.vcf" download="Gaby-Gonzalez.vcf"><span><span lang="es">Guardar contacto</span><span lang="en">Save contact</span></span><svg class="i"><use href="#i-down"/></svg></a>
       <button class="btn btn-ghost exchange" data-open-exchange style="grid-column:1/-1"><svg class="i"><use href="#i-swap"/></svg><span lang="es">Compárteme tus datos</span><span lang="en">Share your details with me</span></button>
@@ -682,6 +687,7 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
         <div class="result-btns">
           <button class="btn btn-save" type="button" id="dWa" data-open-pre="${s.id}">${urgent?bi("Hablemos esta semana","Let’s talk this week"):bi("Envíame tu resultado","Send me your result")}<svg class="i"><use href="#i-up-right"/></svg></button>
           <button class="btn btn-ghost" id="dRedo" style="justify-content:center;gap:8px"><svg class="i"><use href="#i-redo"/></svg>${bi("Repetir","Start over")}</button>
+          <a class="btn btn-dark btn-book" href="https://app.soygabygonzalez.com/agenda/gaby?origen=servicios" target="_blank" rel="noopener">${bi("O agenda una sesión gratis de 30 minutos","Or book a free 30-minute session")}<svg class="i"><use href="#i-up-right"/></svg></a>
         </div></div>`;
       const msg={
         es:`Hola Gaby, hice tu diagnóstico.\n• Mi situación: "${ans[0].t[0]}"\n• Equipo: ${ans[1].t[0]}\n• Urgencia: ${ans[2].t[0]}\n• Punto de partida: ${s.name[0]}\n¿Conversamos?`,
