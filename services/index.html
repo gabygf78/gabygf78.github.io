@@ -395,7 +395,7 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
       <h3 id="preTitle"><span lang="es">Antes de conversar</span><span lang="en">Before we talk</span></h3>
       <button type="button" class="close" data-close aria-label="Cerrar"><svg class="i"><use href="#i-x"/></svg></button>
     </div>
-    <p class="sub"><span lang="es">5 preguntas rápidas para que nuestra llamada de 20 minutos sea útil desde el primer minuto.</span><span lang="en">5 quick questions so our 20-minute call is useful from the very first minute.</span></p>
+    <p class="sub"><span lang="es">5 preguntas rápidas para que nuestra sesión de 30 minutos sea útil desde el primer minuto.</span><span lang="en">5 quick questions so our 30-minute session is useful from the very first minute.</span></p>
     <div class="pre-row">
       <label class="field"><span><span lang="es">Servicio</span><span lang="en">Service</span></span><select id="preSvc"></select></label>
       <label class="field"><span><span lang="es">País de tu negocio</span><span lang="en">Your business’s country</span></span><select id="preCountry"></select></label>
@@ -837,8 +837,8 @@ dialog::backdrop{background:rgba(28,43,58,.55);backdrop-filter:blur(3px)}
     ].filter(Boolean).join(" · ");
     const sent=sendToGabyOS({name:name,company:v("preCo"),contact:ct,interest:svcEs,country:c[1],note:note,page:"servicios",lang:lang,website:v("preWebsite")});
     const msg=lang==="es"
-      ?`Hola Gaby, soy ${name}${v("preCo")?" de "+v("preCo"):""} (${c[1]}).\n• Servicio: ${svcEs}\n• Mi negocio: ${A[0]||"—"}\n• ${q2[0]} ${A[1]||"—"}\n• Resultado en 3–6 meses: ${A[2]||"—"}\n• Cuándo empezar: ${when[0]}\n• Inversión: ${bud[0]}\nMi contacto: ${ct}. ¿Agendamos la llamada de 20 minutos?`
-      :`Hi Gaby, I’m ${name}${v("preCo")?" from "+v("preCo"):""} (${c[2]}).\n• Service: ${svcEn}\n• My business: ${A[0]||"—"}\n• ${q2[1]} ${A[1]||"—"}\n• Result in 3–6 months: ${A[2]||"—"}\n• When to start: ${when[1]}\n• Investment: ${bud[1]}\nMy contact: ${ct}. Shall we book the 20-minute call?`;
+      ?`Hola Gaby, soy ${name}${v("preCo")?" de "+v("preCo"):""} (${c[1]}).\n• Servicio: ${svcEs}\n• Mi negocio: ${A[0]||"—"}\n• ${q2[0]} ${A[1]||"—"}\n• Resultado en 3–6 meses: ${A[2]||"—"}\n• Cuándo empezar: ${when[0]}\n• Inversión: ${bud[0]}\nMi contacto: ${ct}. ¿Agendamos la sesión de 30 minutos?`
+      :`Hi Gaby, I’m ${name}${v("preCo")?" from "+v("preCo"):""} (${c[2]}).\n• Service: ${svcEn}\n• My business: ${A[0]||"—"}\n• ${q2[1]} ${A[1]||"—"}\n• Result in 3–6 months: ${A[2]||"—"}\n• When to start: ${when[1]}\n• Investment: ${bud[1]}\nMy contact: ${ct}. Shall we book the 30-minute session?`;
     window.open(wa(msg),"_blank");
     closeDlg(preDlg); e.target.reset(); fillPre();
     toast(lang==="es"?"¡Gracias! Te escribo pronto.":"Thank you! I’ll be in touch soon.");
